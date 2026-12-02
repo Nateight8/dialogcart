@@ -6,6 +6,7 @@ import {
   JetBrains_Mono,
 } from "next/font/google";
 import "./globals.css";
+import { Appbar } from "@/components/layout/appbar";
 
 const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
@@ -86,6 +87,7 @@ export default function RootLayout({
       <body
         className={`${instrumentSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} font-sans antialiased`}
       >
+        <Appbar />
         {children}
       </body>
     </html>
