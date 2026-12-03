@@ -6,6 +6,11 @@ const PRIVACY_URL = "#";
 
 const EMAIL = "hello@dialogcart.com";
 
+async function getCopyrightYear() {
+  "use cache";
+  return new Date().getFullYear();
+}
+
 const footerLinks = [
   { name: "Platform", href: "#platform" },
   { name: "Solutions", href: "#solutions" },
@@ -13,7 +18,9 @@ const footerLinks = [
   { name: "Contact", href: "#contact" },
 ];
 
-export function Footer() {
+export async function Footer() {
+  const copyrightYear = await getCopyrightYear();
+
   return (
     <footer className="bg-foreground text-background">
       <div className="mx-auto max-w-[1400px] px-6 py-16 lg:px-12 lg:py-20">
@@ -69,7 +76,7 @@ export function Footer() {
         <div className="mt-16 flex flex-col gap-4 border-t border-background/10 pt-8 text-xs text-background/50 lg:flex-row lg:items-start lg:justify-between">
           <div className="space-y-1">
             <p>
-              &copy; {new Date().getFullYear()} DialogCart Limited. Registered
+              &copy; {copyrightYear} DialogCart Limited. Registered
               in England and Wales.
             </p>
             <p>Company registration number: 16577142.</p>
